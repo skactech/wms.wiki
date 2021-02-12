@@ -75,8 +75,8 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   "Observacao": "Recebimento previsto para dia 12-06-2017"
 }
 ```
-### Consulta Recebimento por Código Pedido (Proprietário)
-* url: */rest/1/event/recebimento?documento={Código Pedido Proprietário}*
+### Consulta Recebimento por Id (API)
+* url: */rest/1/event/recebimento/{Código Pedido|Código Proprietário}*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
@@ -114,8 +114,8 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   ]
 }
 ```
-### Consulta Recebimento por Id (API)
-* url: */rest/1/event/recebimento/{Código Pedido|Código Proprietário}*
+### Consulta Recebimento por Código Pedido (Proprietário)
+* url: */rest/1/event/recebimento?documento={Código Pedido Proprietário}*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
