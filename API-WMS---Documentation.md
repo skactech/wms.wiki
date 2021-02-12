@@ -76,7 +76,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 }
 ```
 ### Consulta Recebimento por Id (API)
-* url: */rest/1/event/recebimento/{Código Pedido|Código Proprietário}*
+* url: */rest/1/event/recebimento?id={id registro API}*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
