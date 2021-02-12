@@ -5,9 +5,13 @@
 4. [Código Propriedade](#código-propriedade)
 5. [API Serviços](#api-serviços)
    1. [Cadastro Pedido Recebimento](#cadastro-pedido-recebimento)
-   2. [Consulta Recebimento por pedido e CNPJ proprietário](#consulta-recebimento-por-pedido-e-cnpj-proprietário)
+   2. [Consulta Recebimento por Id(API)](#consulta-recebimento-por-id-api)
+   2. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-codigo-pedido)
+   2. [Cancelar Recebimento pendente](#cancelar-recebimento-pendente)
    3. [Cadastro Pedido Expedição](#cadastro-pedido-expedição)
    4. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
+   4. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
+   5. [Consulta Estoque por Item/Lote](#consulta-estoque)
    5. [Consulta Estoque](#consulta-estoque)
 
 ## Introdução
@@ -71,7 +75,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   "Observacao": "Recebimento previsto para dia 12-06-2017"
 }
 ```
-### Consulta Recebimento por pedido e código proprietário
+### Consulta Recebimento por Id API
 * url: */rest/1/event/recebimento/{Código Pedido|Código Proprietário}*
 * http method: *GET*
 
