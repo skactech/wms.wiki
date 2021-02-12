@@ -6,7 +6,7 @@
 5. [API Serviços](#api-serviços)
    1. [Cadastro Pedido Recebimento](#cadastro-pedido-recebimento)
    2. [Consulta Recebimento por Id(API)](#consulta-recebimento-por-id-api)
-   2. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-codigo-pedido)
+   2. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-codigo-pedido-proprietario)
    2. [Cancelar Recebimento pendente](#cancelar-recebimento-pendente)
    3. [Cadastro Pedido Expedição](#cadastro-pedido-expedição)
    4. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
@@ -73,6 +73,45 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
     }
   ],
   "Observacao": "Recebimento previsto para dia 12-06-2017"
+}
+```
+### Consulta Recebimento por Código Pedido (Proprietário)
+* url: */rest/1/event/recebimento?documento={Código Pedido Proprietário}*
+* http method: *GET*
+
+#### Resposta da mensagem no sucesso
+```json
+{
+  "Documento": "P089120",
+  "Emissao": "2017-06-10 12:20:55",
+  "CNPJProprietario": "48482846000131",
+  "Itens": [
+    {
+      "Codigo": "C12882-991",
+      "Valor": 1.4500,
+      "Quantidade": 100.0000,
+      "Observacao": ""
+    }
+  ],
+  "Observacao": "Recebimento previsto para dia 12-06-2017",
+  "Eventos": [
+    {
+      "Evento": "Cadastro",
+      "DataHora": "2017-06-12 14:20:17"
+    },
+    {
+      "Evento": "Conferencia",
+      "DataHora": "2017-06-12 14:50:30"
+    },
+    {
+      "Evento": "Alocacao",
+      "DataHora": "2017-06-12 16:43:22"
+    },
+    {
+      "Evento": "Armazenagem",
+      "DataHora": "2017-06-12 17:52:10"
+    }
+  ]
 }
 ```
 ### Consulta Recebimento por Id (API)
