@@ -4,15 +4,16 @@
 3. [Código Cliente](#código-cliente)
 4. [Código Propriedade](#código-propriedade)
 5. [API Serviços](#api-serviços)
-   1. [Cadastro Pedido Recebimento](#cadastro-pedido-recebimento)
-   2. [Consulta Recebimento por Id(API)](#consulta-recebimento-por-id-api)
-   2. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-codigo-pedido-proprietario)
-   2. [Cancelar Recebimento pendente](#cancelar-recebimento-pendente)
-   3. [Cadastro Pedido Expedição](#cadastro-pedido-expedição)
-   4. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
-   4. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
-   5. [Consulta Estoque por Item/Lote](#consulta-estoque)
-   5. [Consulta Estoque](#consulta-estoque)
+   5.1. [Cadastro Pedido Recebimento](#cadastro-pedido-recebimento)
+   5.2. [Consulta Recebimento por Id(API)](#consulta-recebimento-por-id-api)
+   5.3. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-codigo-pedido-proprietario)
+   5.4. [Cadastro Pedido Expedição](#cadastro-pedido-expedição)
+   5.5. [Consulta Expedição por Id (API)](#consulta-recebimento-por-id-api)
+   5.6. [Consulta Expedição por código do pedido](#consulta-recebimento-por-codigo-pedido-proprietario)
+   5.7. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
+   5.8. [Atribuir XML NF-e a Expedição](#atribuir-xml-nfe-a-expedição)
+   5.9. [Consulta Estoque](#consulta-estoque)
+   5.10. [Consulta Estoque por Item/Lote](#consulta-estoque)
 
 ## Introdução
 Este é o site de documentação da API de integração do sistema WMS SKAC. A API está na versão 1.0 e contém funções que permitem iteração com os principais processos operacionais do sistema. 
@@ -185,6 +186,55 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
     }
   ],
   "Observacao": "Produto perecível, embalar em caixa de isopor."
+}
+```
+### Consulta Expedição por Id (API)]
+* url: */rest/1/event/expedicao/{Código Pedido|CNPJ ou CPF Destinatário}*
+* http method: *GET*
+
+#### Resposta da mensagem no sucesso
+```json
+{
+  "Documento": "P089120",
+  "Emissao": "2017-06-19",
+  "Destinatario": {
+    "CNPJCPF": "01234567890123",
+    "Nome": "Destino dos produtos LTDA",
+    "Logradouro": "Rua do Local de Entrega",
+    "Numero": "123",
+    "Bairro": "Vila São José",
+    "Cidade": "São Paulo",
+    "UF": "SP",
+    "CEP": "01234001"
+  },
+  "Itens": [
+    {
+      "Codigo": "C12882-991",
+      "Valor": 1.4500,
+      "Quantidade": 100.0000
+    },
+    {
+      "Codigo": "C12883-002",
+      "Valor": 2.9000,
+      "Quantidade": 90.0000
+    },
+    {
+      "Codigo": "C12885-XXX",
+      "Valor": 10.0000,
+      "Quantidade": 190.0000
+    }
+  ],
+  "Observacao": "Produto perecível, embalar em caixa de isopor.",
+  "Eventos": [
+    {
+      "Evento": "Cadastro",
+      "DataHora": "2017-06-21 12:35:12"
+    },
+    {
+      "Evento": "Separacao",
+      "DataHora": "2017-06-21 15:07:34"
+    }
+  ]
 }
 ```
 ### Consulta Expedição por pedido e CNPJ ou CPF destinatário
