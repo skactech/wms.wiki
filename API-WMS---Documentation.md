@@ -54,9 +54,9 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 * Itens - obrigatório - Array de objetos - Lista dos produtos do pedido
   * Codigo - obrigatório - alfanumérico até 60 dígitos - Código do produto
   * Valor - obrigatório - numerico até 13 dígitos com 4 decimais - Valor unitário
-  * Quantidade - obrigatório - numerico até 13 dígitos com 4 decimais - Qauntidade
-  * ObsItem - obrigatório - alfanumérico até 128 dígitos - Observação da linha
-* Observacao - obrigatório - alfanumérico até 512 dígitos - Observação do pedido
+  * Quantidade - obrigatório - numerico até 13 dígitos com 4 decimais - Quantidade
+  * ObsItem - não obrigatório - alfanumérico até 128 dígitos - Observação da linha
+* Observacao - não obrigatório - alfanumérico até 512 dígitos - Observação do pedido
 
 #### Exemplo de corpo da mensagem:
 ```json
@@ -67,7 +67,10 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   "Itens": [
     {
       "Codigo": "C12882-991",
+      "Lote": "22930-002A",
+      "Vencimento": "2021-08-17",
       "Valor": 1.4500,
+      "Unidade": "UN",
       "Quantidade": 100.0000,
       "ObsItem": ""
     }
@@ -88,7 +91,10 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   "Itens": [
     {
       "Codigo": "C12882-991",
+      "Lote": "22930-002A",
+      "Vencimento": "2021-08-17",
       "Valor": 1.4500,
+      "Unidade": "UN",
       "Quantidade": 100.0000,
       "Observacao": ""
     }
@@ -127,8 +133,11 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   "Itens": [
     {
       "Codigo": "C12882-991",
+      "Lote": "22930-002A",
+      "Vencimento": "2021-08-17",
       "Valor": 1.4500,
       "Quantidade": 100.0000,
+      "Unidade": "UN",
       "Observacao": ""
     }
   ],
@@ -159,8 +168,39 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 * http method: *POST*
 
 #### Corpo da mensagem:
-* Documento - Código do pedido do cliente
-* Emissao - Data de emissão (YYYY-MM-DD)
+* Documento - obrigatório - alfanumérico até 9 dígitos - Código do pedido do cliente
+* Emissao - obrigatório - data hora (YYYY-MM-DD HH:MM:SS) - Data de emissão
+* Destinatario - obrigatório - Identificação do Destinatário dos produtos
+  * CNPJCPF - obrigatório - numerico 14 dígitos - CNPJ ou CPF de identificação do Destinatário dos produtos
+  * Nome - obrigatório - alfanumérico até 60 dígitos - Nome do Destinatário
+  * Logradouro - obrigatório - alfanumérico até 60 dígitos - Logradouro do Destinatário
+  * Numero - obrigatório - alfanumérico até 60 dígitos - Número do Destinatário
+  * Bairro - obrigatório - alfanumérico até 60 dígitos - Bairro do Destinatário
+  * Cidade - obrigatório - alfanumérico até 60 dígitos - Cidade do Destinatário
+  * UF - obrigatório - alfanumérico até 2 dígitos - UF do Destinatário
+  * CEP - obrigatório - alfanumérico até 8 dígitos - CEP do Destinatário
+* Itens - obrigatório - Array de objetos - Lista dos produtos do pedido
+  * Codigo - obrigatório - alfanumérico até 60 dígitos - Código do produto
+  * Valor - obrigatório - numerico até 13 dígitos com 4 decimais - Valor unitário
+  * Quantidade - obrigatório - numerico até 13 dígitos com 4 decimais - Quantidade
+  * ObsItem - obrigatório - alfanumérico até 128 dígitos - Observação da linha
+  * Lotes - não obrigatório - Array de objetos - Lista dos lotes dos produtos do pedido
+    * Codigo - obrigatório - alfanumérico até 60 dígitos - Código do lote do produto
+    * Fabricacao - não obrigatório - data (YYYY-MM-DD) - Data de Fabricação do Lote
+    * Vencimento - não obrigatório - data (YYYY-MM-DD) - Data de Vencimento do Lote
+    * Quantidade - obrigatório - numerico até 13 dígitos com 4 decimais - Quantidade
+* Observacao - não obrigatório - alfanumérico até 512 dígitos - Observação do pedido
+* ClienteRetira - não obrigatório - booleano - Transportadora não obrigatório quando verdadeiro
+* Transportadora - não obrigatório - Identificação da Transportadora dos produtos
+  * CNPJ - obrigatório - numerico 14 dígitos - CNPJ de identificação da Transportadora dos produtos
+  * Nome - obrigatório - alfanumérico até 60 dígitos - Nome do Transportadora
+  * Logradouro - obrigatório - alfanumérico até 60 dígitos - Logradouro do Transportadora
+  * Numero - obrigatório - alfanumérico até 60 dígitos - Número do Transportadora
+  * Complemento - obrigatório - alfanumérico até 60 dígitos - Complemento do Transportadora
+  * Bairro - obrigatório - alfanumérico até 60 dígitos - Bairro do Transportadora
+  * Cidade - obrigatório - alfanumérico até 60 dígitos - Cidade do Transportadora
+  * UF - obrigatório - alfanumérico até 2 dígitos - UF do Transportadora
+  * CEP - obrigatório - alfanumérico até 8 dígitos - CEP do Transportadora
 
 #### Exemplo de corpo da mensagem:
 ```json
@@ -179,12 +219,38 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   },
   "Itens": [
     {
+      "NrItem": 1,
       "Codigo": "C12882-991",
       "Valor": 1.4500,
-      "Quantidade": 100.0000
+      "Unidade": "UN",
+      "Quantidade": 100.0000,
+      "ObsItem": "",
+      "Lotes": [{
+        "Codigo": "22930-002A",
+        "Fabricacao": "17-08-2019",
+        "Vencimento": "17-08-2021",
+        "Quantidade": 80.0000
+      },{
+        "Codigo": "22930-99XA",
+        "Fabricacao": "30-06-2020",
+        "Vencimento": "30-06-2022",
+        "Quantidade": 20.0000
+      }]
     }
   ],
-  "Observacao": "Produto perecível, embalar em caixa de isopor."
+  "Observacao": "Produto perecível, embalar em caixa de isopor.",
+  "ClienteRetira": false,
+  "Transportadora": {
+    "CNPJ": "01234567899876",
+    "Nome": "Transportadora Contratada pelo Cliente LTDA",
+    "Logradouro": "Rua Lorem Ipsum",
+    "Numero": "123",
+    "Complemento": "",
+    "Bairro": "Vila Laborum",
+    "Cidade": "São Paulo",
+    "UF": "SP",
+    "CEP": "01234991"
+  }
 }
 ```
 ### Consulta Expedição por Id (API)]
@@ -194,6 +260,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 #### Resposta da mensagem no sucesso
 ```json
 {
+  "Id": 7882,
   "Documento": "P089120",
   "Emissao": "2017-06-19",
   "Destinatario": {
@@ -208,19 +275,23 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   },
   "Itens": [
     {
+      "NrItem": 1,
       "Codigo": "C12882-991",
       "Valor": 1.4500,
-      "Quantidade": 100.0000
-    },
-    {
-      "Codigo": "C12883-002",
-      "Valor": 2.9000,
-      "Quantidade": 90.0000
-    },
-    {
-      "Codigo": "C12885-XXX",
-      "Valor": 10.0000,
-      "Quantidade": 190.0000
+      "Unidade": "UN",
+      "Quantidade": 100.0000,
+      "ObsItem": "",
+      "Lotes": [{
+        "Codigo": "22930-002A",
+        "Fabricacao": "17-08-2019",
+        "Vencimento": "17-08-2021",
+        "Quantidade": 80.0000
+      },{
+        "Codigo": "22930-99XA",
+        "Fabricacao": "30-06-2020",
+        "Vencimento": "30-06-2022",
+        "Quantidade": 20.0000
+      }]
     }
   ],
   "Observacao": "Produto perecível, embalar em caixa de isopor.",
@@ -233,7 +304,22 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
       "Evento": "Separacao",
       "DataHora": "2017-06-21 15:07:34"
     }
-  ]
+  ],
+  "ClienteRetira": false,
+  "Transportadora": {
+    "CNPJ": "01234567899876",
+    "Nome": "Transportadora Contratada pelo Cliente LTDA",
+    "Logradouro": "Rua Lorem Ipsum",
+    "Numero": "123",
+    "Complemento": "",
+    "Bairro": "Vila Laborum",
+    "Cidade": "São Paulo",
+    "UF": "SP",
+    "CEP": "01234991"
+  },
+  "Peso": 129.2300,
+  "Volumes": 17,
+  "ExpedicaoId": 27738,
 }
 ```
 ### Consulta Expedição por código do pedido
@@ -243,6 +329,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 #### Resposta da mensagem no sucesso
 ```json
 {
+  "Id": 7882,
   "Documento": "P089120",
   "Emissao": "2017-06-19",
   "Destinatario": {
@@ -257,19 +344,23 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   },
   "Itens": [
     {
+      "NrItem": 1,
       "Codigo": "C12882-991",
       "Valor": 1.4500,
-      "Quantidade": 100.0000
-    },
-    {
-      "Codigo": "C12883-002",
-      "Valor": 2.9000,
-      "Quantidade": 90.0000
-    },
-    {
-      "Codigo": "C12885-XXX",
-      "Valor": 10.0000,
-      "Quantidade": 190.0000
+      "Unidade": "UN",
+      "Quantidade": 100.0000,
+      "ObsItem": "",
+      "Lotes": [{
+        "Codigo": "22930-002A",
+        "Fabricacao": "17-08-2019",
+        "Vencimento": "17-08-2021",
+        "Quantidade": 80.0000
+      },{
+        "Codigo": "22930-99XA",
+        "Fabricacao": "30-06-2020",
+        "Vencimento": "30-06-2022",
+        "Quantidade": 20.0000
+      }]
     }
   ],
   "Observacao": "Produto perecível, embalar em caixa de isopor.",
@@ -282,7 +373,22 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
       "Evento": "Separacao",
       "DataHora": "2017-06-21 15:07:34"
     }
-  ]
+  ],
+  "ClienteRetira": false,
+  "Transportadora": {
+    "CNPJ": "01234567899876",
+    "Nome": "Transportadora Contratada pelo Cliente LTDA",
+    "Logradouro": "Rua Lorem Ipsum",
+    "Numero": "123",
+    "Complemento": "",
+    "Bairro": "Vila Laborum",
+    "Cidade": "São Paulo",
+    "UF": "SP",
+    "CEP": "01234991"
+  },
+  "Peso": 129.2300,
+  "Volumes": 17,
+  "ExpedicaoId": 27738,
 }
 ```
 ### Atribuição de XML NF-e a Expedição
