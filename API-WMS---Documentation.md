@@ -6,14 +6,13 @@
 5. [API Serviços](#api-serviços)
    1. [Cadastro Pedido Recebimento](#cadastro-pedido-recebimento)
    2. [Consulta Recebimento por Id(API)](#consulta-recebimento-por-id-api)
-   3. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-codigo-pedido-proprietario)
+   3. [Consulta Recebimento por código do pedido](#consulta-recebimento-por-código-do-pedido)
    4. [Cadastro Pedido Expedição](#cadastro-pedido-expedição)
    5. [Consulta Expedição por Id (API)](#consulta-recebimento-por-id-api)
-   6. [Consulta Expedição por código do pedido](#consulta-recebimento-por-codigo-pedido-proprietario)
-   7. [Consulta Expedição por pedido e CNPJ ou CPF destinatário](#consulta-expedição-por-pedido-e-cnpj-ou-cpf-destinatário)
-   8. [Atribuir XML NF-e a Expedição](#atribuir-xml-nfe-a-expedição)
-   9. [Consulta Estoque](#consulta-estoque)
-   10. [Consulta Estoque por Item/Lote](#consulta-estoque)
+   6. [Consulta Expedição por código do pedido](#consulta-expedição-por-código-do-pedido)
+   7. [Atribuição de XML NF-e a Expedição](#atribuição-de-xml-nf-e-a-expedição)
+   8. [Consulta Estoque](#consulta-estoque)
+   9. [Consulta Estoque por Item/Lote](#consulta-estoque)
 
 ## Introdução
 Este é o site de documentação da API de integração do sistema WMS SKAC. A API está na versão 1.0 e contém funções que permitem iteração com os principais processos operacionais do sistema. 
@@ -115,8 +114,8 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   ]
 }
 ```
-### Consulta Recebimento por Código Pedido (Proprietário)
-* url: */rest/1/event/recebimento?documento={Código Pedido Proprietário}*
+### Consulta Recebimento por código do pedido
+* url: */rest/1/event/recebimento?documento={Código Pedido}*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
@@ -189,7 +188,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 }
 ```
 ### Consulta Expedição por Id (API)]
-* url: */rest/1/event/expedicao/{Código Pedido|CNPJ ou CPF Destinatário}*
+* url: */rest/1/event/expedicao/{Id}*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
@@ -237,8 +236,8 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   ]
 }
 ```
-### Consulta Expedição por pedido e CNPJ ou CPF destinatário
-* url: */rest/1/event/expedicao/{Código Pedido|CNPJ ou CPF Destinatário}*
+### Consulta Expedição por código do pedido
+* url: */rest/1/event/expedicao/{Código Pedido}*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
@@ -286,8 +285,26 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   ]
 }
 ```
+### Atribuição de XML NF-e a Expedição
+* url: */rest/1/event/expedicao*
+* http method: *PUT*
+
+#### Corpo da mensagem:
+* Id - obrigatório - numérico - Identificador da expedição
+* Chave  - obrigatório - numérico com 44 dígitos - Identificador chave da NF-e
+* NFe  - obrigatório - texto XML - Conteúdo XML da NF-e autorizado pelo SEFAZ
+
+#### Exemplo de corpo da mensagem:
+```json
+{
+  "Id": 8722,
+  "Chave": "35201086370167000160550010000002891772283011",
+  "NFe": "<nfeProc versao=\"4.00\" xmlns=\"http://www.portalfiscal.inf.br/nfe\"><NFe xmlns=\"http://www.portalfiscal.inf.br/nfe\">...</NFe></nfeProc>"
+}
+```
+
 ### Consulta Estoque
-* url: */rest/1/event/estoque/{código proprietário}*
+* url: */rest/1/event/estoque*
 * http method: *GET*
 
 #### Resposta da mensagem no sucesso
@@ -296,6 +313,10 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   {
     "Codigo": "C12882-991",
     "Descricao": "Produto X",
+    "Lote": "22930-002A",
+    "Fabricacao": "17-08-2019",
+    "Vencimento": "17-08-2021",
+    "Unidade": "UN",
     "Armazenado": 100.0000,
     "Separacao": 20.0000,
     "Bloqueado": 0.0000,
@@ -305,6 +326,10 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   {
     "Codigo": "C12883-002",
     "Descricao": "Produto Y",
+    "Lote": "2020004-A7",
+    "Fabricacao": "30-03-2020",
+    "Vencimento": "30-03-2022",
+    "Unidade": "CX",
     "Armazenado": 165.0000,
     "Separacao": 0.0000,
     "Bloqueado": 0.0000,
@@ -314,8 +339,59 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
   {
     "Codigo": "C12885-XXX",
     "Descricao": "Produto Z",
+    "Lote": "",
+    "Fabricacao": null,
+    "Vencimento": null,
+    "Unidade": "UN",
     "Armazenado": 12.0000,
     "Separacao": 0.0000,
+    "Bloqueado": 0.0000,
+    "Recebimento": 0.0000,
+    "Cobertura": 0.0000
+  }
+]
+```
+### Consulta Estoque
+* url: */rest/1/event/estoque*
+* http method: *POST*
+
+#### Corpo da mensagem:
+* CodigoItem - obrigatório - alfanumérico até 60 dígitos - Código do produto
+* CodigoLote  - opcional - alfanumérico até 60 dígitos - Código do lote relacionado ao produto
+
+#### Exemplo de corpo da mensagem:
+```json
+{
+  "CodigoItem": "C12882-991",
+  "CodigoLote": "2020029-A"
+}
+```
+
+#### Resposta da mensagem no sucesso
+```json
+[
+  {
+    "Codigo": "C12883-002",
+    "Descricao": "Produto Y",
+    "Lote": "2020029-A",
+    "Fabricacao": "30-06-2020",
+    "Vencimento": "30-06-2022",
+    "Unidade": "UN",
+    "Armazenado": 1278.0000,
+    "Separacao": 0.0000,
+    "Bloqueado": 0.0000,
+    "Recebimento": 0.0000,
+    "Cobertura": 0.0000
+  },
+  {
+    "Codigo": "C12883-002",
+    "Descricao": "Produto Y",
+    "Lote": "2020029-A",
+    "Fabricacao": "30-06-2020",
+    "Vencimento": "30-06-2022",
+    "Unidade": "UN",
+    "Armazenado": 14.0000,
+    "Separacao": 2.0000,
     "Bloqueado": 0.0000,
     "Recebimento": 0.0000,
     "Cobertura": 0.0000
