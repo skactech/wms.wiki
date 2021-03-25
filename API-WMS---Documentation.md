@@ -48,6 +48,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 * http method: *POST*
 
 #### Corpo da mensagem:
+* CNPJFilial - não obrigatório - CNPJ de identificação do estabelecimento fiscal do Armazém
 * Documento - obrigatório - alfanumérico até 9 dígitos - Código do pedido do cliente
 * Emissao - obrigatório - data hora (YYYY-MM-DD HH:MM:SS) - Data de emissão
 * CNPJProprietario - obrigatório - numerico 14 dígitos - CNPJ de identificação do Proprietário dos produtos
@@ -61,6 +62,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 #### Exemplo de corpo da mensagem:
 ```json
 {
+  "CNPJFilial": "0299928000999",
   "Documento": "P089120",
   "Emissao": "2017-06-10 12:20:55",
   "CNPJProprietario": "48482846000131",
@@ -85,6 +87,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 #### Resposta da mensagem no sucesso
 ```json
 {
+  "CNPJFilial": "0299928000999",
   "Documento": "P089120",
   "Emissao": "2017-06-10 12:20:55",
   "CNPJProprietario": "48482846000131",
@@ -127,6 +130,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 #### Resposta da mensagem no sucesso
 ```json
 {
+  "CNPJFilial": "0299928000999",
   "Documento": "P089120",
   "Emissao": "2017-06-10 12:20:55",
   "CNPJProprietario": "48482846000131",
@@ -168,6 +172,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 * http method: *POST*
 
 #### Corpo da mensagem:
+* CNPJFilial - não obrigatório - CNPJ de identificação do estabelecimento fiscal do Armazém
 * Documento - obrigatório - alfanumérico até 9 dígitos - Código do pedido do cliente
 * Emissao - obrigatório - data hora (YYYY-MM-DD HH:MM:SS) - Data de emissão
 * Destinatario - obrigatório - Identificação do Destinatário dos produtos
@@ -205,6 +210,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 #### Exemplo de corpo da mensagem:
 ```json
 {
+  "CNPJFilial": "0299928000999",
   "Documento": "P089120",
   "Emissao": "2017-06-19",
   "Destinatario": {
@@ -261,6 +267,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 ```json
 {
   "Id": 7882,
+  "CNPJFilial": "0299928000999",
   "Documento": "P089120",
   "Emissao": "2017-06-19",
   "Destinatario": {
@@ -330,6 +337,7 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
 ```json
 {
   "Id": 7882,
+  "CNPJFilial": "0299928000999",
   "Documento": "P089120",
   "Emissao": "2017-06-19",
   "Destinatario": {
