@@ -195,8 +195,8 @@ O código de propriedade (Owner) é um código gerado no cadastro do proprietár
     * Vencimento - não obrigatório - data (YYYY-MM-DD) - Data de Vencimento do Lote
     * Quantidade - obrigatório - numerico até 13 dígitos com 4 decimais - Quantidade
 * Observacao - não obrigatório - alfanumérico até 512 dígitos - Observação do pedido
-* ClienteRetira - não obrigatório - booleano - Transportadora não obrigatório quando verdadeiro
-* Transportadora - não obrigatório - Identificação da Transportadora dos produtos
+* ClienteRetira - obrigatório - booleano - Transportadora não obrigatório quando verdadeiro
+* Transportadora - obrigatório - Identificação da Transportadora dos produtos
   * CNPJ - obrigatório - numerico 14 dígitos - CNPJ de identificação da Transportadora dos produtos
   * Nome - obrigatório - alfanumérico até 60 dígitos - Nome do Transportadora
   * Logradouro - obrigatório - alfanumérico até 60 dígitos - Logradouro do Transportadora
